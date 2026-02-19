@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VendingMachine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">hw3</a> &gt; <a href="index.source.html" class="el_package">root.vending</a> &gt; <span class="el_source">VendingMachine.java</span></div><h1>VendingMachine.java</h1><pre class="source lang-java linenums">/**
+ * Copyright (c) 2009 ISP RAS.
+ * 109004, A. Solzhenitsina, 25, Moscow, Russia.
+ * All rights reserved.
+ *
+ * $Id$
+ * Created on Jan 13, 2016
+ *
+ */
+
+package root.vending;
+
+/**
+ * @author Victor Kuliamin
+ *
+ */
+<span class="fc" id="L17">public class VendingMachine</span>
+{
+<span class="fc" id="L19">    private long id = 117345294655382L;</span>
+
+<span class="fc" id="L21">    public enum Mode {OPERATION, ADMINISTERING};</span>
+<span class="fc" id="L22">    private Mode mode = Mode.OPERATION;</span>
+
+<span class="fc" id="L24">    public enum Response {  OK</span>
+<span class="fc" id="L25">        , ILLEGAL_OPERATION</span>
+<span class="fc" id="L26">        , INVALID_PARAM</span>
+<span class="fc" id="L27">        , CANNOT_PERFORM</span>
+<span class="fc" id="L28">        , TOO_BIG_CHANGE</span>
+<span class="fc" id="L29">        , UNSUITABLE_CHANGE</span>
+<span class="fc" id="L30">        , INSUFFICIENT_PRODUCT</span>
+<span class="fc" id="L31">        , INSUFFICIENT_MONEY</span>
+    };
+
+<span class="fc" id="L34">    private int max = 40;</span>
+
+<span class="fc" id="L36">    private int num = 0;</span>
+
+<span class="fc" id="L38">    private int price = 5;</span>
+
+<span class="fc" id="L40">    private int maxc1  = 50;</span>
+<span class="fc" id="L41">    private int maxc2  = 50;</span>
+
+<span class="fc" id="L43">    private int coins1  = 0;</span>
+<span class="fc" id="L44">    private int coins2  = 0;</span>
+
+<span class="fc" id="L46">    public static int coinval1 = 1;</span>
+<span class="fc" id="L47">    public static int coinval2 = 2;</span>
+
+<span class="fc" id="L49">    private int balance = 0;</span>
+
+    public int getNumberOfProduct()
+    {
+<span class="fc" id="L53">        return num;</span>
+    }
+
+    public int getCurrentBalance()
+    {
+<span class="fc" id="L58">        return balance;</span>
+    }
+
+    public Mode getCurrentMode()
+    {
+<span class="fc" id="L63">        return mode;</span>
+    }
+
+    public int getCurrentSum()
+    {
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if(mode == Mode.OPERATION)</span>
+<span class="fc" id="L69">            return 0;</span>
+        else
+<span class="fc" id="L71">            return coins1*coinval1+coins2*coinval2;</span>
+    }
+
+    public int getCoins1()
+    {
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if(mode == Mode.OPERATION)</span>
+<span class="fc" id="L77">            return 0;</span>
+        else
+<span class="fc" id="L79">            return coins1;</span>
+    }
+
+    public int getCoins2()
+    {
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        if(mode == Mode.OPERATION)</span>
+<span class="fc" id="L85">            return 0;</span>
+        else
+<span class="fc" id="L87">            return coins2;</span>
+    }
+
+    public int getPrice()
+    {
+<span class="fc" id="L92">        return price;</span>
+    }
+
+    public Response fillProducts()
+    {
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        if(mode == Mode.OPERATION) return Response.ILLEGAL_OPERATION;</span>
+<span class="fc" id="L98">        num = max;</span>
+<span class="fc" id="L99">        return Response.OK;</span>
+    }
+
+    public Response fillCoins(int c1, int c2)
+    {
+<span class="fc bfc" id="L104" title="All 2 branches covered.">        if(mode == Mode.OPERATION) return Response.ILLEGAL_OPERATION;</span>
+<span class="fc bfc" id="L105" title="All 4 branches covered.">        if(c1 &lt;= 0 || c1 &gt; maxc1) return Response.INVALID_PARAM;</span>
+<span class="fc bfc" id="L106" title="All 4 branches covered.">        if(c2 &lt;= 0 || c2 &gt; maxc2) return Response.INVALID_PARAM;</span>
+<span class="fc" id="L107">        coins1 = c1;</span>
+<span class="fc" id="L108">        coins2 = c2;</span>
+<span class="fc" id="L109">        return Response.OK;</span>
+    }
+
+    public Response enterAdminMode(long code)
+    {
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        if(balance != 0) return Response.CANNOT_PERFORM;</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">        if(code != id) return Response.INVALID_PARAM;</span>
+<span class="fc" id="L116">        mode = Mode.ADMINISTERING;</span>
+<span class="fc" id="L117">        return Response.OK;</span>
+    }
+
+    public void exitAdminMode()
+    {
+<span class="fc" id="L122">        mode = Mode.OPERATION;</span>
+<span class="fc" id="L123">    }</span>
+
+    public Response setPrices(int p)
+    {
+<span class="fc bfc" id="L127" title="All 2 branches covered.">        if(mode == Mode.OPERATION) return Response.ILLEGAL_OPERATION;</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">        if(p &lt;= 0) return Response.INVALID_PARAM;</span>
+<span class="fc" id="L129">        price = p;</span>
+<span class="fc" id="L130">        return Response.OK;</span>
+    }
+
+    public Response putCoin2()
+    {
+<span class="fc bfc" id="L135" title="All 2 branches covered.">        if(mode == Mode.ADMINISTERING) return Response.ILLEGAL_OPERATION;</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        if(coins2 == maxc2)            return Response.CANNOT_PERFORM;</span>
+
+<span class="fc" id="L138">        balance += coinval2;</span>
+<span class="fc" id="L139">        coins2++;</span>
+
+<span class="fc" id="L141">        return Response.OK;</span>
+    }
+
+    public Response putCoin1()
+    {
+<span class="fc bfc" id="L146" title="All 2 branches covered.">        if(mode == Mode.ADMINISTERING) return Response.ILLEGAL_OPERATION;</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">        if(coins1 == maxc1)            return Response.CANNOT_PERFORM;</span>
+
+<span class="fc" id="L149">        balance += coinval1;</span>
+<span class="fc" id="L150">        coins1++;</span>
+
+<span class="fc" id="L152">        return Response.OK;</span>
+    }
+
+    public Response returnMoney()
+    {
+<span class="fc bfc" id="L157" title="All 2 branches covered.">        if(mode == Mode.ADMINISTERING) return Response.ILLEGAL_OPERATION;</span>
+
+<span class="fc bfc" id="L159" title="All 2 branches covered.">        if(balance == 0)</span>
+        {
+<span class="fc" id="L161">            return Response.OK;</span>
+        }
+<span class="fc bfc" id="L163" title="All 2 branches covered.">        else if(balance &gt; coins1*coinval1 + coins2*coinval2)</span>
+        {
+<span class="fc" id="L165">            return Response.TOO_BIG_CHANGE;</span>
+        }
+<span class="fc bfc" id="L167" title="All 2 branches covered.">        else if(balance &gt; coins2*coinval2)</span>
+        {
+            // using coinval1 == 1
+<span class="fc" id="L170">            coins1 -= (balance-coins2*coinval2);</span>
+<span class="fc" id="L171">            coins2 = 0;</span>
+<span class="fc" id="L172">            balance = 0;</span>
+<span class="fc" id="L173">            return Response.OK;</span>
+        }
+<span class="fc bfc" id="L175" title="All 2 branches covered.">        else if(balance%coinval2 == 0)</span>
+        {
+<span class="fc" id="L177">            coins2 -= (balance/coinval2);</span>
+<span class="fc" id="L178">            balance = 0;</span>
+<span class="fc" id="L179">            return Response.OK;</span>
+        }
+<span class="fc bfc" id="L181" title="All 2 branches covered.">        else if(coins1 == 0)</span>
+        {
+            // using coinval1 == 1
+<span class="fc" id="L184">            return Response.UNSUITABLE_CHANGE;</span>
+        }
+        else
+        {
+            // using coinval1 == 1
+<span class="fc" id="L189">            coins2 -= (balance/coinval2);</span>
+<span class="fc" id="L190">            coins1--;</span>
+<span class="fc" id="L191">            balance = 0;</span>
+
+<span class="fc" id="L193">            return Response.OK;</span>
+        }
+    }
+
+    public Response giveProduct(int number)
+    {
+<span class="fc bfc" id="L199" title="All 2 branches covered.">        if(mode == Mode.ADMINISTERING) return Response.ILLEGAL_OPERATION;</span>
+
+<span class="fc bfc" id="L201" title="All 4 branches covered.">        if(number &lt;= 0 || number &gt; max) return Response.INVALID_PARAM;</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">        if(number &gt; num) return Response.INSUFFICIENT_PRODUCT;</span>
+
+<span class="fc" id="L204">        int res = balance - number*price;</span>
+<span class="fc" id="L205">        int resPrice = number*price;</span>
+
+<span class="fc bfc" id="L207" title="All 2 branches covered.">        if(res &lt; 0) return Response.INSUFFICIENT_MONEY;</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">        else if(resPrice &gt; coins2*coinval2)</span>
+        {
+            // using coinval1 == 1
+<span class="fc" id="L211">            balance = res;</span>
+<span class="fc" id="L212">            coins1 -= (resPrice-coins2*coinval2);</span>
+<span class="fc" id="L213">            coins2 = 0;</span>
+<span class="fc" id="L214">            num -= number;</span>
+
+<span class="fc" id="L216">            return Response.OK;</span>
+        }
+<span class="fc bfc" id="L218" title="All 2 branches covered.">        else if(resPrice%coinval2 == 0)</span>
+        {
+<span class="fc" id="L220">            coins2 -= (resPrice/coinval2);</span>
+<span class="fc" id="L221">            balance = res;</span>
+<span class="fc" id="L222">            num -= number;</span>
+
+<span class="fc" id="L224">            return Response.OK;</span>
+        }
+<span class="fc bfc" id="L226" title="All 2 branches covered.">        else if(coins1 == 0)</span>
+        {
+            // using coinval1 == 1
+<span class="fc" id="L229">            return Response.UNSUITABLE_CHANGE;</span>
+        }
+        else
+        {
+            // using coinval1 == 1
+<span class="fc" id="L234">            coins2 -= (resPrice/coinval2);</span>
+<span class="fc" id="L235">            coins1--;</span>
+<span class="fc" id="L236">            balance = res;</span>
+<span class="fc" id="L237">            num -= number;</span>
+
+<span class="fc" id="L239">            return Response.OK;</span>
+        }
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
