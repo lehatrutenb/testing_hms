@@ -1,0 +1,3 @@
+To start a server just run a command
+java -jar HomeTask05Server.jar
+To stop a server - enter stop to server console
